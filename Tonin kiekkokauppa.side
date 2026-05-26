@@ -1,0 +1,310 @@
+{
+  "id": "d80c20d2-c80f-41bf-ab27-f7e4672d09bc",
+  "version": "2.0",
+  "name": "Tonin kiekkokauppa",
+  "url": "http://127.0.0.1:5500",
+  "tests": [{
+    "id": "664ae336-2fbf-42cc-b1c3-e5d28eb3d129",
+    "name": "Tonin Kiekkokauppa",
+    "commands": [{
+      "id": "84897c7d-3adb-439c-bdc8-59e82b69e2e9",
+      "comment": "",
+      "command": "open",
+      "target": "/Projekti.html",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "a2f767ac-f61a-4193-8eb1-3316053e18d8",
+      "comment": "",
+      "command": "setWindowSize",
+      "target": "1550x830",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "cf0f4a4e-530c-4c18-a232-53ee1feb9966",
+      "comment": "",
+      "command": "click",
+      "target": "css=.product-card:nth-child(1) .product-btn",
+      "targets": [
+        ["css=.product-card:nth-child(1) .product-btn", "css:finder"],
+        ["xpath=//div/div/button", "xpath:position"],
+        ["xpath=//button[contains(.,'Lisää koriin')]", "xpath:innerText"]
+      ],
+      "value": ""
+    }, {
+      "id": "91173c41-ecc1-4988-934f-3e571f06f3a7",
+      "comment": "",
+      "command": "click",
+      "target": "css=.product-card:nth-child(2) .product-btn",
+      "targets": [
+        ["css=.product-card:nth-child(2) .product-btn", "css:finder"],
+        ["xpath=//div[2]/div/button", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "634fdecd-a04d-40ed-9de0-124be3872f68",
+      "comment": "",
+      "command": "click",
+      "target": "css=.product-card:nth-child(3) .product-btn",
+      "targets": [
+        ["css=.product-card:nth-child(3) .product-btn", "css:finder"],
+        ["xpath=//div[3]/div/button", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "e6d6ce39-00be-47ae-b9c2-5bb72176bb54",
+      "comment": "",
+      "command": "click",
+      "target": "linkText=Kiekot",
+      "targets": [
+        ["linkText=Kiekot", "linkText"],
+        ["css=li:nth-child(2) > a", "css:finder"],
+        ["xpath=//a[contains(text(),'Kiekot')]", "xpath:link"],
+        ["xpath=//a[contains(@href, 'Kiekot.html')]", "xpath:href"],
+        ["xpath=//li[2]/a", "xpath:position"],
+        ["xpath=//a[contains(.,'Kiekot')]", "xpath:innerText"]
+      ],
+      "value": ""
+    }, {
+      "id": "f7afee7a-d005-4f38-ac00-2316e3338509",
+      "comment": "",
+      "command": "click",
+      "target": "css=.products:nth-child(4) .product-card:nth-child(12) .product-btn",
+      "targets": [
+        ["css=.products:nth-child(4) .product-card:nth-child(12) .product-btn", "css:finder"],
+        ["xpath=//div[12]/div/button", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "d0b57011-4c78-4404-bf49-a2163829c1c5",
+      "comment": "",
+      "command": "click",
+      "target": "css=.products:nth-child(5) .product-card:nth-child(8) .product-btn",
+      "targets": [
+        ["css=.products:nth-child(5) .product-card:nth-child(8) .product-btn", "css:finder"],
+        ["xpath=//section[3]/div/div[2]/div[8]/div/button", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "2ae0ad5d-4867-4c6c-a45d-7835755972fe",
+      "comment": "",
+      "command": "click",
+      "target": "id=cart-button",
+      "targets": [
+        ["id=cart-button", "id"],
+        ["css=#cart-button", "css:finder"],
+        ["xpath=//button[@id='cart-button']", "xpath:attributes"],
+        ["xpath=//button", "xpath:position"],
+        ["xpath=//button[contains(.,'🛒 Ostoskori (5)')]", "xpath:innerText"]
+      ],
+      "value": ""
+    }, {
+      "id": "6759f700-ffe1-4536-909e-49c0c908378e",
+      "comment": "",
+      "command": "click",
+      "target": "css=li:nth-child(4) > button",
+      "targets": [
+        ["css=li:nth-child(4) > button", "css:finder"],
+        ["xpath=//button[@onclick='removeItem(3); event.stopPropagation();']", "xpath:attributes"],
+        ["xpath=//ul[@id='cart-items']/li[4]/button", "xpath:idRelative"],
+        ["xpath=//li[4]/button", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "5d7c29b6-eb65-42e8-a3b4-cc44fa52d306",
+      "comment": "",
+      "command": "click",
+      "target": "css=li:nth-child(3) > button",
+      "targets": [
+        ["css=li:nth-child(3) > button", "css:finder"],
+        ["xpath=//button[@onclick='removeItem(2); event.stopPropagation();']", "xpath:attributes"],
+        ["xpath=//ul[@id='cart-items']/li[3]/button", "xpath:idRelative"],
+        ["xpath=//li[3]/button", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "30b018c1-a294-4f90-89c4-1624546d8202",
+      "comment": "",
+      "command": "click",
+      "target": "linkText=Yhteystiedot",
+      "targets": [
+        ["linkText=Yhteystiedot", "linkText"],
+        ["css=li:nth-child(3) > a", "css:finder"],
+        ["xpath=//a[contains(text(),'Yhteystiedot')]", "xpath:link"],
+        ["xpath=//a[contains(@href, 'Yhteystiedot.html')]", "xpath:href"],
+        ["xpath=//li[3]/a", "xpath:position"],
+        ["xpath=//a[contains(.,'Yhteystiedot')]", "xpath:innerText"]
+      ],
+      "value": ""
+    }, {
+      "id": "df3204f6-928a-4349-b971-7308d429df3e",
+      "comment": "",
+      "command": "click",
+      "target": "linkText=Selaa tuotteita",
+      "targets": [
+        ["linkText=Selaa tuotteita", "linkText"],
+        ["css=.hero-btn:nth-child(4)", "css:finder"],
+        ["xpath=//a[contains(text(),'Selaa tuotteita')]", "xpath:link"],
+        ["xpath=(//a[contains(@href, 'Kiekot.html')])[2]", "xpath:href"],
+        ["xpath=//a[2]", "xpath:position"],
+        ["xpath=//a[contains(.,'Selaa tuotteita')]", "xpath:innerText"]
+      ],
+      "value": ""
+    }, {
+      "id": "34feec38-aeae-4ddf-801a-53ab3c108309",
+      "comment": "",
+      "command": "click",
+      "target": "linkText=Etusivulle",
+      "targets": [
+        ["linkText=Etusivulle", "linkText"],
+        ["css=.hero-btn:nth-child(3)", "css:finder"],
+        ["xpath=//a[contains(text(),'Etusivulle')]", "xpath:link"],
+        ["xpath=(//a[contains(@href, 'Projekti.html')])[2]", "xpath:href"],
+        ["xpath=//section/div/a", "xpath:position"],
+        ["xpath=//a[contains(.,'Etusivulle')]", "xpath:innerText"]
+      ],
+      "value": ""
+    }, {
+      "id": "ee995705-f614-414d-bc48-0fb5094a4f38",
+      "comment": "",
+      "command": "click",
+      "target": "id=cart-button",
+      "targets": [
+        ["id=cart-button", "id"],
+        ["css=#cart-button", "css:finder"],
+        ["xpath=//button[@id='cart-button']", "xpath:attributes"],
+        ["xpath=//button", "xpath:position"],
+        ["xpath=//button[contains(.,'🛒 Ostoskori (3)')]", "xpath:innerText"]
+      ],
+      "value": ""
+    }, {
+      "id": "834755dc-f4b2-45e0-b5bb-6cd467e5cc34",
+      "comment": "",
+      "command": "click",
+      "target": "css=li:nth-child(1) > button",
+      "targets": [
+        ["css=li:nth-child(1) > button", "css:finder"],
+        ["xpath=//button[@onclick='removeItem(0); event.stopPropagation();']", "xpath:attributes"],
+        ["xpath=//ul[@id='cart-items']/li/button", "xpath:idRelative"],
+        ["xpath=//li/button", "xpath:position"],
+        ["xpath=//button[contains(.,'❌')]", "xpath:innerText"]
+      ],
+      "value": ""
+    }, {
+      "id": "419a13fa-fccb-43dd-9ea4-231001c14eb8",
+      "comment": "",
+      "command": "click",
+      "target": "css=li:nth-child(1) > button",
+      "targets": [
+        ["css=li:nth-child(1) > button", "css:finder"],
+        ["xpath=//button[@onclick='removeItem(0); event.stopPropagation();']", "xpath:attributes"],
+        ["xpath=//ul[@id='cart-items']/li/button", "xpath:idRelative"],
+        ["xpath=//li/button", "xpath:position"],
+        ["xpath=//button[contains(.,'❌')]", "xpath:innerText"]
+      ],
+      "value": ""
+    }, {
+      "id": "e714c2fb-f342-46db-8d2c-a2d14820fbef",
+      "comment": "",
+      "command": "click",
+      "target": "linkText=Siirry kassalle",
+      "targets": [
+        ["linkText=Siirry kassalle", "linkText"],
+        ["css=.checkout-btn", "css:finder"],
+        ["xpath=//a[contains(text(),'Siirry kassalle')]", "xpath:link"],
+        ["xpath=//div[@id='cart-panel']/a", "xpath:idRelative"],
+        ["xpath=//a[contains(@href, 'Kassa.html')]", "xpath:href"],
+        ["xpath=//div/a", "xpath:position"],
+        ["xpath=//a[contains(.,'Siirry kassalle')]", "xpath:innerText"]
+      ],
+      "value": ""
+    }, {
+      "id": "a626153a-ee84-43d0-966c-b00d6417b125",
+      "comment": "",
+      "command": "click",
+      "target": "css=input:nth-child(1)",
+      "targets": [
+        ["css=input:nth-child(1)", "css:finder"],
+        ["xpath=//input[@type='text']", "xpath:attributes"],
+        ["xpath=//input", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "b4cf77f8-afb6-4124-8418-a46447caa05f",
+      "comment": "",
+      "command": "type",
+      "target": "css=input:nth-child(1)",
+      "targets": [
+        ["css=input:nth-child(1)", "css:finder"],
+        ["xpath=//input[@type='text']", "xpath:attributes"],
+        ["xpath=//input", "xpath:position"]
+      ],
+      "value": "Toni"
+    }, {
+      "id": "f9a15903-99f3-4819-98bf-2a69b4459391",
+      "comment": "",
+      "command": "type",
+      "target": "css=input:nth-child(2)",
+      "targets": [
+        ["css=input:nth-child(2)", "css:finder"],
+        ["xpath=//input[@type='email']", "xpath:attributes"],
+        ["xpath=//input[2]", "xpath:position"]
+      ],
+      "value": "inot_94@hotmail.com"
+    }, {
+      "id": "9c8e1239-a5e6-456d-966d-aac48c2b0c98",
+      "comment": "",
+      "command": "type",
+      "target": "css=input:nth-child(3)",
+      "targets": [
+        ["css=input:nth-child(3)", "css:finder"],
+        ["xpath=(//input[@type='text'])[2]", "xpath:attributes"],
+        ["xpath=//input[3]", "xpath:position"]
+      ],
+      "value": "Vaajakoskentie 1-5 D 39"
+    }, {
+      "id": "f1da1a3a-a5f5-45ca-8ea4-9f47d1cd517f",
+      "comment": "",
+      "command": "type",
+      "target": "css=input:nth-child(4)",
+      "targets": [
+        ["css=input:nth-child(4)", "css:finder"],
+        ["xpath=(//input[@type='text'])[3]", "xpath:attributes"],
+        ["xpath=//input[4]", "xpath:position"]
+      ],
+      "value": "40320"
+    }, {
+      "id": "f6777df7-fc48-43f5-b9ed-58bf1ee2e0b1",
+      "comment": "",
+      "command": "type",
+      "target": "css=input:nth-child(5)",
+      "targets": [
+        ["css=input:nth-child(5)", "css:finder"],
+        ["xpath=(//input[@type='text'])[4]", "xpath:attributes"],
+        ["xpath=//input[5]", "xpath:position"]
+      ],
+      "value": "Jyväskylä"
+    }, {
+      "id": "3f05a6df-f1c3-4bdb-b498-bcd6cf780851",
+      "comment": "",
+      "command": "click",
+      "target": "css=button",
+      "targets": [
+        ["css=button", "css:finder"],
+        ["xpath=//button", "xpath:position"],
+        ["xpath=//button[contains(.,'Maksa tilaus')]", "xpath:innerText"]
+      ],
+      "value": ""
+    }]
+  }],
+  "suites": [{
+    "id": "bfe0e3cc-7f5c-4102-87d3-8b715113b4e5",
+    "name": "Default Suite",
+    "persistSession": false,
+    "parallel": false,
+    "timeout": 300,
+    "tests": ["664ae336-2fbf-42cc-b1c3-e5d28eb3d129"]
+  }],
+  "urls": ["http://127.0.0.1:5500/"],
+  "plugins": []
+}

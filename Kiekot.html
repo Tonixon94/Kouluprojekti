@@ -1,0 +1,1013 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Tonin kiekkokauppa - Frisbeegolfkauppa</title>
+
+  <style>
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f4f4;
+      color: #222;
+    }
+
+    header {
+      background: #111827;
+      color: white;
+      padding: 1rem 0;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+    .container {
+      width: 90%;
+      max-width: 1200px;
+      margin: auto;
+    }
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .logo {
+      font-size: 1.8rem;
+      font-weight: bold;
+      color: #22c55e;
+    }
+    .nav-links {
+      display: flex;
+      list-style: none;
+      gap: 2rem;
+    }
+    .nav-links a {
+      color: white;
+      text-decoration: none;
+      transition: 0.3s;
+    }
+    .nav-links a:hover {
+      color: #22c55e;
+    }
+    .cart-btn {
+      background: #22c55e;
+      border: none;
+      padding: 0.8rem 1.2rem;
+      border-radius: 8px;
+      color: white;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .hero {
+      background-image:
+      linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)),
+      url('kuvat/frisbeegolf.jpg');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      color: white;
+      padding: 6rem 2rem;
+      text-align: center;
+    }
+    .hero h1 {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+    }
+    .hero p {
+      margin-bottom: 2rem;
+      font-size: 1.1rem;
+    }
+    .hero-btn {
+      background: white;
+      color: #22c55e;
+      padding: 1rem 2rem;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .products {
+      padding: 4rem 0;
+    }
+    .section-title {
+      text-align: center;
+      margin: 4rem 0 2rem 0;
+    }
+    .section-title h2 {
+      font-size: 2rem;
+      font-weight: bold;
+      color: #111827;
+    }
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 2rem;
+      align-items: stretch;
+    }
+    .product-card {
+      background: white;
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      text-align: center;
+    }
+    .product-card:hover {
+      transform: translateY(-5px);
+    }
+    .product-card img {
+      width: 100%;
+      height: 220px;
+      object-fit: contain;
+      background: #fff;
+      padding: 10px;
+    }
+    .product-info {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .product-info h3 {
+      margin-bottom: 0.5rem;
+    }
+    .price {
+      font-size: 1.2rem;
+      font-weight: bold;
+      margin: 1rem 0;
+      color: #22c55e;
+    }
+    .product-btn {
+      width: 100%;
+      background: #22c55e;
+      color: white;
+      border: none;
+      padding: 1rem;
+      border-radius: 8px;
+      cursor: pointer;
+      margin-top: auto;
+    }
+
+    footer {
+      background: #111827;
+      color: white;
+      text-align: center;
+      padding: 2rem;
+      margin-top: 4rem;
+    }
+
+    @media(max-width: 768px) {
+      .navbar {
+        flex-direction: column;
+        gap: 1rem;
+      }
+      .nav-links {
+        flex-direction: column;
+        text-align: center;
+      }
+      .hero h1 {
+        font-size: 2rem;
+      }
+
+    }
+    .cart-panel {
+      position: fixed;
+      top: 90px;
+      right: 20px;
+      width: 320px;
+      background: white;
+      padding: 1.5rem;
+      border-radius: 10px;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+      display: none;
+      z-index: 999;
+    }
+    .cart-panel.active {
+      display: block;
+    }
+    #cart-items {
+      list-style: none;
+      margin: 1rem 0;
+      padding: 0;
+    }
+    #cart-items li {
+      padding: 0.5rem 0;
+      border-bottom: 1px solid #ddd;
+    }
+    .checkout-btn {
+      display: block;
+      margin-top: 1rem;
+      background: #22c55e;
+      color: white;
+      text-align: center;
+      padding: 1rem;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    .checkout-btn:hover {
+      background: #16a34a;
+    }
+
+    #toast {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      background: #22c55e;
+      color: white;
+      padding: 1rem 1.5rem;
+      border-radius: 10px;
+      font-weight: bold;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(20px);
+      transition: 0.3s;
+      z-index: 2000;
+    }
+    #toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+
+<body>
+  
+  <header>
+    <div class="container navbar">
+      <div class="logo">Tonin kiekkokauppa</div>
+      <ul class="nav-links">
+        <li><a href="Projekti.html">Etusivu</a></li>
+        <li><a href="Kiekot.html">Kiekot</a></li>
+        <li><a href="Yhteystiedot.html">Yhteystiedot</a></li>
+      </ul>
+      <button class="cart-btn" id="cart-button">
+      🛒 Ostoskori (<span id="cart-count">0</span>)
+      </button>
+    </div>
+  </header>
+
+  <div class="cart-panel" id="cart-panel">
+  <h2>🛒 Ostoskori</h2>
+  <ul id="cart-items"></ul>
+  <p>
+    <strong>Yhteensä:</strong>
+    <span id="cart-total">0</span> €
+  </p>
+  <a href="Kassa.html" class="checkout-btn">
+    Siirry kassalle
+  </a>
+  </div>
+
+  <section class="hero">
+    <div class="container">
+      <h1>Frisbeegolfkiekko verkkokauppa</h1>
+      <p>
+        Löydä suosituimmat driverit, midarit ja putterit yhdestä paikasta.
+      </p>
+      <a href="Projekti.html" class="hero-btn">Etusivulle</a>
+      <a href="Yhteystiedot.html" class="hero-btn">Yhteystiedot</a>
+    </div>
+  </section>
+
+<section class="products">
+
+  <div class="container">
+    <div class="section-title">
+      <h2>🥏 Driverit</h2>
+    </div>
+
+    <div class="products-grid">
+
+      <div class="product-card">
+        <img src="kuvat/Zeus.jpg" alt="Zeus">
+        <div class="product-info">
+          <h3>Discraft Zeus</h3>
+          <p>Distance Driver</p>
+          <div class="price">19,90 €</div>
+          <button class="product-btn">Lisää koriin</button>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <img src="kuvat/Force.jpg" alt="Force">
+        <div class="product-info">
+          <h3>Discraft Force</h3>
+          <p>Distance Driver</p>
+          <div class="price">19,90 €</div>
+          <button class="product-btn">Lisää koriin</button>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <img src="kuvat/Nuke.jpg" alt="Nuke">
+        <div class="product-info">
+          <h3>Discraft Nuke</h3>
+          <p>Distance Driver</p>
+          <div class="price">19,90 €</div>
+          <button class="product-btn">Lisää koriin</button>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <img src="kuvat/Thrasher.jpg" alt="Thrasher">
+        <div class="product-info">
+          <h3>Discraft Thrasher</h3>
+          <p>Distance Driver</p>
+          <div class="price">19,90 €</div>
+          <button class="product-btn">Lisää koriin</button>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <img src="kuvat/Anax.jpg" alt="Anax">
+        <div class="product-info">
+          <h3>Discraft Anax</h3>
+          <p>Distance Driver</p>
+          <div class="price">19,90 €</div>
+          <button class="product-btn">Lisää koriin</button>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <img src="kuvat/DD4.jpg" alt="DD4">
+        <div class="product-info">
+          <h3>Discmania DD4</h3>
+          <p>Distance Driver</p>
+          <div class="price">19,90 €</div>
+          <button class="product-btn">Lisää koriin</button>
+        </div>
+      </div>
+            <div class="product-card">
+        <img src="kuvat/DD1.jpg" alt="DD1">
+        <div class="product-info">
+          <h3>Discmania DD1</h3>
+          <p>Distance Driver</p>
+          <div class="price">19,90 €</div>
+          <button class="product-btn">Lisää koriin</button>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <img src="kuvat/Grace.jpg" alt="Grace">
+        <div class="product-info">
+          <h3>Latitude Grace</h3>
+          <p>Distance Driver</p>
+          <div class="price">19,90 €</div>
+          <button class="product-btn">Lisää koriin</button>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <img src="kuvat/FD.jpg" alt="Fd">
+        <div class="product-info">
+          <h3>Discmania FD</h3>
+          <p>Fairway Driver</p>
+          <div class="price">19,90 €</div>
+          <button class="product-btn">Lisää koriin</button>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <img src="kuvat/Venom.jpg" alt="Venom">
+        <div class="product-info">
+          <h3>Discraft Venom</h3>
+          <p>Distance Driver</p>
+          <div class="price">19,90 €</div>
+          <button class="product-btn">Lisää koriin</button>
+        </div>
+      </div>
+
+            <div class="product-card">
+        <img src="kuvat/DD3.jpg" alt="DD3">
+        <div class="product-info">
+          <h3>Discmania DD3</h3>
+          <p>Distance Driver</p>
+          <div class="price">19,90 €</div>
+          <button class="product-btn">Lisää koriin</button>
+        </div>
+      </div>
+
+            <div class="product-card">
+        <img src="kuvat/FD3.jpg" alt="FD3">
+        <div class="product-info">
+          <h3>Discmania FD3</h3>
+          <p>Fairway Driver</p>
+          <div class="price">19,90 €</div>
+          <button class="product-btn">Lisää koriin</button>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <img src="kuvat/CD1.jpg" alt="CD1">
+        <div class="product-info">
+          <h3>Discmania CD1</h3>
+          <p>Fairway Driver</p>
+          <div class="price">19,90 €</div>
+          <button class="product-btn">Lisää koriin</button>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <img src="kuvat/Essence.jpg" alt="Essence">
+        <div class="product-info">
+          <h3>Discmania Essence</h3>
+          <p>Fairway Driver</p>
+          <div class="price">19,90 €</div>
+          <button class="product-btn">Lisää koriin</button>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <img src="kuvat/Mighty.jpg" alt="mighty">
+        <div class="product-info">
+          <h3>Latitude Mighty</h3>
+          <p>Fairway Driver</p>
+          <div class="price">19,90 €</div>
+          <button class="product-btn">Lisää koriin</button>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <img src="kuvat/Brave.jpg" alt="Brave">
+        <div class="product-info">
+          <h3>Latitude Brave</h3>
+          <p>Fairway Driver</p>
+          <div class="price">19,90 €</div>
+          <button class="product-btn">Lisää koriin</button>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <img src="kuvat/Undertaker.jpg" alt="Undertaker">
+        <div class="product-info">
+          <h3>Discraft Passion</h3>
+          <p>Fairway Driver</p>
+          <div class="price">19,90 €</div>
+          <button class="product-btn">Lisää koriin</button>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <img src="kuvat/Passion.jpg" alt="Passion">
+        <div class="product-info">
+          <h3>Discraft Passion</h3>
+          <p>Fairway Driver</p>
+          <div class="price">19,90 €</div>
+          <button class="product-btn">Lisää koriin</button>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <img src="kuvat/Cigarra.jpg" alt="Cigarra">
+        <div class="product-info">
+          <h3>Discraft Cigarra</h3>
+          <p>Fairway Driver</p>
+          <div class="price">19,90 €</div>
+          <button class="product-btn">Lisää koriin</button>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <img src="kuvat/Cicada.jpg" alt="Cicada">
+        <div class="product-info">
+          <h3>Discraft Cicada</h3>
+          <p>Fairway Driver</p>
+          <div class="price">19,90 €</div>
+          <button class="product-btn">Lisää koriin</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="products">
+
+  <div class="container">
+    <div class="section-title">
+      <h2>🎯 Midarit</h2>
+    </div>
+
+    <div class="products-grid">
+
+      <div class="product-card">
+        <img src="kuvat/Buzzz.jpg" alt="Buzzz">
+        <div class="product-info">
+          <h3>Discraft Buzzz</h3>
+          <p>Midrange</p>
+          <div class="price">19,90 €</div>
+          <button class="product-btn">Lisää koriin</button>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <img src="kuvat/Buzzz SS.jpg" alt="Buzzz SS">
+        <div class="product-info">
+          <h3>Discraft Buzzz SS</h3>
+          <p>Midrange</p>
+          <div class="price">19,90 €</div>
+          <button class="product-btn">Lisää koriin</button>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <img src="kuvat/MD3.jpg" alt="MD3">
+        <div class="product-info">
+          <h3>Discmania MD3</h3>
+          <p>Midrange</p>
+          <div class="price">19,90 €</div>
+          <button class="product-btn">Lisää koriin</button>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <img src="kuvat/MD1.jpg" alt="MD1">
+        <div class="product-info">
+          <h3>Discmania MD1</h3>
+          <p>Midrange</p>
+          <div class="price">19,90 €</div>
+          <button class="product-btn">Lisää koriin</button>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <img src="kuvat/Swarm.jpg" alt="Swarm">
+        <div class="product-info">
+          <h3>Discraft Swarm</h3>
+          <p>Midrange</p>
+          <div class="price">19,90 €</div>
+          <button class="product-btn">Lisää koriin</button>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <img src="kuvat/Meteor.jpg" alt="Meteor">
+        <div class="product-info">
+          <h3>Discraft Meteor</h3>
+          <p>Midrange</p>
+          <div class="price">19,90 €</div>
+          <button class="product-btn">Lisää koriin</button>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <img src="kuvat/Joy.jpg" alt="Joy">
+        <div class="product-info">
+          <h3>Discraft Joy</h3>
+          <p>Midrange</p>
+          <div class="price">19,90 €</div>
+          <button class="product-btn">Lisää koriin</button>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <img src="kuvat/Sol.jpg" alt="Sol">
+        <div class="product-info">
+          <h3>Discraft Sol</h3>
+          <p>Midrange</p>
+          <div class="price">19,90 €</div>
+          <button class="product-btn">Lisää koriin</button>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <img src="kuvat/MD5.jpg" alt="MD5">
+        <div class="product-info">
+          <h3>Discmania MD5</h3>
+          <p>Midrange</p>
+          <div class="price">19,90 €</div>
+          <button class="product-btn">Lisää koriin</button>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <img src="kuvat/Method.jpg" alt="Method">
+        <div class="product-info">
+          <h3>Discmania Method</h3>
+          <p>Midrange</p>
+          <div class="price">19,90 €</div>
+          <button class="product-btn">Lisää koriin</button>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <img src="kuvat/Founder.jpg" alt="Founder">
+        <div class="product-info">
+          <h3>Discmania Founder</h3>
+          <p>Midrange</p>
+          <div class="price">19,90 €</div>
+          <button class="product-btn">Lisää koriin</button>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <img src="kuvat/Origin.jpg" alt="Origin">
+        <div class="product-info">
+          <h3>Discmania Origin</h3>
+          <p>Midrange</p>
+          <div class="price">19,90 €</div>
+          <button class="product-btn">Lisää koriin</button>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <img src="kuvat/Fire.jpg" alt="Fire">
+        <div class="product-info">
+          <h3>Latitude Fire</h3>
+          <p>Midrange</p>
+          <div class="price">19,90 €</div>
+          <button class="product-btn">Lisää koriin</button>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <img src="kuvat/Fuse.jpg" alt="Fuse">
+        <div class="product-info">
+          <h3>Latitude Fuse</h3>
+          <p>Midrange</p>
+          <div class="price">19,90 €</div>
+          <button class="product-btn">Lisää koriin</button>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <img src="kuvat/Pearl.jpg" alt="Pearl">
+        <div class="product-info">
+          <h3>Latitude Pearl</h3>
+          <p>Midrange</p>
+          <div class="price">19,90 €</div>
+          <button class="product-btn">Lisää koriin</button>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <img src="kuvat/Trust.jpg" alt="Trust">
+        <div class="product-info">
+          <h3>Latitude Trust</h3>
+          <p>Midrange</p>
+          <div class="price">19,90 €</div>
+          <button class="product-btn">Lisää koriin</button>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <img src="kuvat/Balance.jpg" alt="Balance">
+        <div class="product-info">
+          <h3>Axiom Discs Balance</h3>
+          <p>Midrange</p>
+          <div class="price">19,90 €</div>
+          <button class="product-btn">Lisää koriin</button>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <img src="kuvat/Pyro.jpg" alt="Pyro">
+        <div class="product-info">
+          <h3>Axiom Discs Pyro</h3>
+          <p>Midrange</p>
+          <div class="price">19,90 €</div>
+          <button class="product-btn">Lisää koriin</button>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <img src="kuvat/Hex.jpg" alt="Hex">
+        <div class="product-info">
+          <h3>Axiom Discs Hex</h3>
+          <p>Midrange</p>
+          <div class="price">19,90 €</div>
+          <button class="product-btn">Lisää koriin</button>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <img src="kuvat/Reactor.jpg" alt="Reactor">
+        <div class="product-info">
+          <h3>MVP Discs</h3>
+          <p>Midrange</p>
+          <div class="price">19,90 €</div>
+          <button class="product-btn">Lisää koriin</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="products">
+
+  <div class="container">
+    <div class="section-title">
+      <h2>⛳ Putterit ja Lähestymiskiekot</h2>
+    </div>
+
+    <div class="products-grid">
+
+      <div class="product-card">
+        <img src="kuvat/Luna.jpg" alt="Luna">
+        <div class="product-info">
+          <h3>Discraft Luna</h3>
+          <p>Putter</p>
+          <div class="price">16,90 €</div>
+          <button class="product-btn">Lisää koriin</button>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <img src="kuvat/Fierce.jpg" alt="Fierce">
+        <div class="product-info">
+          <h3>Discraft Fierce</h3>
+          <p>Putter</p>
+          <div class="price">16,90 €</div>
+          <button class="product-btn">Lisää koriin</button>
+        </div>
+      </div>
+
+            <div class="product-card">
+        <img src="kuvat/Roach.jpg" alt="Roach">
+        <div class="product-info">
+          <h3>Discraft Roach</h3>
+          <p>Putter</p>
+          <div class="price">16,90 €</div>
+          <button class="product-btn">Lisää koriin</button>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <img src="kuvat/Kratos.jpg" alt="Kratos">
+        <div class="product-info">
+          <h3>Discraft Kratos</h3>
+          <p>Putter</p>
+          <div class="price">16,90 €</div>
+          <button class="product-btn">Lisää koriin</button>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <img src="kuvat/P2.jpg" alt="P2">
+        <div class="product-info">
+          <h3>Discmania P2</h3>
+          <p>Putter</p>
+          <div class="price">16,90 €</div>
+          <button class="product-btn">Lisää koriin</button>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <img src="kuvat/P2x.jpg" alt="P2x">
+        <div class="product-info">
+          <h3>Discmania P2x</h3>
+          <p>Putter</p>
+          <div class="price">16,90 €</div>
+          <button class="product-btn">Lisää koriin</button>
+        </div>
+      </div>
+
+            <div class="product-card">
+        <img src="kuvat/P1.jpg" alt="P1">
+        <div class="product-info">
+          <h3>Discmania P1</h3>
+          <p>Putter</p>
+          <div class="price">16,90 €</div>
+          <button class="product-btn">Lisää koriin</button>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <img src="kuvat/P1x.jpg" alt="P1x">
+        <div class="product-info">
+          <h3>Discmania P1x</h3>
+          <p>Putter</p>
+          <div class="price">16,90 €</div>
+          <button class="product-btn">Lisää koriin</button>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <img src="kuvat/Peak.jpg" alt="Peak">
+        <div class="product-info">
+          <h3>Latitude Peak</h3>
+          <p>Putter</p>
+          <div class="price">16,90 €</div>
+          <button class="product-btn">Lisää koriin</button>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <img src="kuvat/Hope.jpg" alt="Hope">
+        <div class="product-info">
+          <h3>Latitude Hope</h3>
+          <p>Putter</p>
+          <div class="price">16,90 €</div>
+          <button class="product-btn">Lisää koriin</button>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <img src="kuvat/Pure.jpg" alt="Pure">
+        <div class="product-info">
+          <h3>Latitude Pure</h3>
+          <p>Putter</p>
+          <div class="price">16,90 €</div>
+          <button class="product-btn">Lisää koriin</button>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <img src="kuvat/Sinus.jpg" alt="Sinus">
+        <div class="product-info">
+          <h3>Latitude Sinus</h3>
+          <p>Putter</p>
+          <div class="price">16,90 €</div>
+          <button class="product-btn">Lisää koriin</button>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <img src="kuvat/Tempo.jpg" alt="Tempo">
+        <div class="product-info">
+          <h3>Axiom Discs Tempo</h3>
+          <p>Lähestymiskiekko</p>
+          <div class="price">16,90 €</div>
+          <button class="product-btn">Lisää koriin</button>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <img src="kuvat/Toro.jpg" alt="Toro">
+        <div class="product-info">
+          <h3>Innova Toro</h3>
+          <p>Lähestymiskiekko</p>
+          <div class="price">16,90 €</div>
+          <button class="product-btn">Lisää koriin</button>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <img src="kuvat/P4.jpg" alt="P4">
+        <div class="product-info">
+          <h3>Discmania P4</h3>
+          <p>Lähestymiskiekko</p>
+          <div class="price">16,90 €</div>
+          <button class="product-btn">Lisää koriin</button>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <img src="kuvat/Drop.jpg" alt="Drop">
+        <div class="product-info">
+          <h3>Discmania Drop</h3>
+          <p>Lähestymiskiekko</p>
+          <div class="price">16,90 €</div>
+          <button class="product-btn">Lisää koriin</button>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <img src="kuvat/Sled.jpg" alt="Sled">
+        <div class="product-info">
+          <h3>Discraft Sled</h3>
+          <p>Lähestymiskiekko</p>
+          <div class="price">16,90 €</div>
+          <button class="product-btn">Lisää koriin</button>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <img src="kuvat/Zone SS.jpg" alt="Zone SS">
+        <div class="product-info">
+          <h3>Discraft Zone SS</h3>
+          <p>Lähestymiskiekko</p>
+          <div class="price">16,90 €</div>
+          <button class="product-btn">Lisää koriin</button>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <img src="kuvat/Zone.jpg" alt="Zone">
+        <div class="product-info">
+          <h3>Discraft Zone</h3>
+          <p>Lähestymiskiekko</p>
+          <div class="price">16,90 €</div>
+          <button class="product-btn">Lisää koriin</button>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <img src="kuvat/Savior.jpg" alt="Savior">
+        <div class="product-info">
+          <h3>Latitude Savior</h3>
+          <p>Lähestymiskiekko</p>
+          <div class="price">16,90 €</div>
+          <button class="product-btn">Lisää koriin</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+  <footer>
+    <p>© 2026 Tonin kiekkokauppa - Frisbeegolfkauppa</p>
+  </footer>
+
+  <div id="toast">
+  Tuote lisätty koriin ✅
+  </div>
+
+<script>
+
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+const cartButton = document.getElementById("cart-button");
+const cartPanel = document.getElementById("cart-panel");
+const cartItems = document.getElementById("cart-items");
+const cartTotal = document.getElementById("cart-total");
+const cartCount = document.getElementById("cart-count");
+const toast = document.getElementById("toast");
+const buttons = document.querySelectorAll(".product-btn");
+
+buttons.forEach(button => {
+  button.addEventListener("click", () => {
+    let name;
+    let price;
+    const productCard = button.closest(".product-card");
+    if (productCard) {
+      name = productCard.querySelector("h3").innerText;
+      const priceText = productCard.querySelector(".price").innerText;
+      price =
+        parseFloat(
+          priceText
+            .replace("€", "")
+            .replace(",", ".")
+        );
+    }
+    cart.push({
+      name,
+      price
+    });
+    localStorage.setItem(
+      "cart",
+      JSON.stringify(cart)
+    );
+    updateCart();
+    showToast(name);
+  });
+});
+
+cartButton.addEventListener("click", () => {
+  cartPanel.classList.toggle("active");
+});
+document.addEventListener("click", (event) => {
+  const clickedInsideCart = cartPanel.contains(event.target);
+  const clickedCartButton = cartButton.contains(event.target);
+  if (!clickedInsideCart && !clickedCartButton) {
+    cartPanel.classList.remove("active");
+  }
+});
+
+function showToast(productName) {
+  toast.innerText = `${productName} lisätty koriin ✅`;
+  toast.classList.add("show");
+  setTimeout(() => {
+    toast.classList.remove("show");
+  }, 2000);
+}
+
+function updateCart() {
+  cartItems.innerHTML = "";
+  let total = 0;
+  cart.forEach((product, index) => {
+    const li = document.createElement("li");
+    li.innerHTML = `
+      ${product.name} - ${product.price.toFixed(2)} €
+      <button onclick="removeItem(${index}); event.stopPropagation();">
+        ❌
+      </button>
+    `;
+    cartItems.appendChild(li);
+    total += product.price;
+  });
+  cartTotal.innerText = total.toFixed(2);
+  cartCount.innerText = cart.length;
+}
+
+function removeItem(index) {
+  cart.splice(index, 1);
+  localStorage.setItem(
+    "cart",
+    JSON.stringify(cart)
+  );
+  updateCart();
+}
+updateCart();
+
+</script>
+</body>
+</html>

@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Tonin kiekkokauppa - Frisbeegolfkauppa</title>
+
+  <style>
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f4f4;
+      color: #222;
+    }
+
+    header {
+      background: #111827;
+      color: white;
+      padding: 1rem 0;
+      position: sticky;
+      top: 0;
+    }
+    .container {
+      width: 90%;
+      max-width: 1200px;
+      margin: auto;
+    }
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .logo {
+      font-size: 1.8rem;
+      font-weight: bold;
+      color: #22c55e;
+    }
+    .nav-links {
+      display: flex;
+      list-style: none;
+      gap: 2rem;
+    }
+    .nav-links a {
+      color: white;
+      text-decoration: none;
+      transition: 0.3s;
+    }
+    .nav-links a:hover {
+      color: #22c55e;
+    }
+    .cart-btn {
+      background: #22c55e;
+      border: none;
+      padding: 0.8rem 1.2rem;
+      border-radius: 8px;
+      color: white;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .hero {
+      background-image:
+      linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)),
+      url('kuvat/frisbeegolf.jpg');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      color: white;
+      padding: 6rem 2rem;
+      text-align: center;
+    }
+    .hero h1 {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+    }
+    .hero p {
+      margin-bottom: 2rem;
+      font-size: 1.1rem;
+    }
+    .hero-btn {
+      background: white;
+      color: #22c55e;
+      padding: 1rem 2rem;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .products {
+      padding: 4rem 0;
+    }
+    .section-title {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 2rem;
+    }
+    .product-card {
+      background: white;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+      transition: 0.3s;
+    }
+    .product-card:hover {
+      transform: translateY(-5px);
+    }
+    .product-card img {
+      width: 100%;
+      height: 240px;
+      object-fit: cover;
+    }
+    .product-info {
+      padding: 1rem;
+    }
+    .product-info h3 {
+      margin-bottom: 0.5rem;
+    }
+    .price {
+      font-size: 1.2rem;
+      font-weight: bold;
+      margin: 1rem 0;
+      color: #22c55e;
+    }
+    .product-btn {
+      width: 100%;
+      background: #111827;
+      color: white;
+      border: none;
+      padding: 1rem;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    footer {
+      background: #111827;
+      color: white;
+      text-align: center;
+      padding: 2rem;
+      margin-top: 4rem;
+    }
+
+    @media(max-width: 768px) {
+      .navbar {
+        flex-direction: column;
+        gap: 1rem;
+      }
+      .nav-links {
+        flex-direction: column;
+        text-align: center;
+      }
+      .hero h1 {
+        font-size: 2rem;
+      }
+
+    }
+    .contact-section {
+      margin-top: 20px;
+      background: linear-gradient(135deg,  #111827);
+      color: white;
+      padding: 40px;
+      border-radius: 0px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    .contact-box {
+      max-width: 500px;
+      width: 100%;
+      margin: 0 auto;
+    }
+    .contact-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 40px;
+      flex-wrap: wrap;
+    }
+    .contact-info {
+      flex: 1;
+      min-width: 300px;
+    }
+    .map-container {
+      flex: 1;
+      min-width: 300px;
+    }
+    .cart-panel {
+      position: fixed;
+      top: 90px;
+      right: 20px;
+      width: 320px;
+      background: white;
+      padding: 1.5rem;
+      border-radius: 10px;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+      display: none;
+      z-index: 999;
+    }
+    .cart-panel.active {
+      display: block;
+    }
+    #cart-items {
+      list-style: none;
+      margin: 1rem 0;
+      padding: 0;
+    }
+    #cart-items li {
+      padding: 0.5rem 0;
+      border-bottom: 1px solid #ddd;
+    }
+    .checkout-btn {
+      display: block;
+      margin-top: 1rem;
+      background: #22c55e;
+      color: white;
+      text-align: center;
+      padding: 1rem;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+    .checkout-btn:hover {
+      background: #16a34a;
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="container navbar">
+      <div class="logo">Tonin kiekkokauppa</div>
+      <ul class="nav-links">
+        <li><a href="Projekti.html">Etusivu</a></li>
+        <li><a href="Kiekot.html">Kiekot</a></li>
+        <li><a href="Yhteystiedot.html">Yhteystiedot</a></li>
+      </ul>
+      <button class="cart-btn" id="cart-button">
+      🛒 Ostoskori (<span id="cart-count">0</span>)
+      </button>
+    </div>
+  </header>
+
+  <div class="cart-panel" id="cart-panel">
+    <h2>🛒 Ostoskori</h2>
+    <ul id="cart-items"></ul>
+    <p>
+      <strong>Yhteensä:</strong>
+      <span id="cart-total">0</span> €
+    </p>
+    <a href="Kassa.html" class="checkout-btn">
+        Siirry kassalle
+    </a>
+  </div>
+
+  <section class="hero">
+    <div class="container">
+      <h1>Frisbeegolfkiekko verkkokauppa</h1>
+      <p>
+        Löydä suosituimmat driverit, midarit ja putterit yhdestä paikasta.
+      </p>
+      <a href="Projekti.html" class="hero-btn">Etusivulle</a>
+      <a href="Kiekot.html" class="hero-btn">Selaa tuotteita</a>
+    </div>
+  </section>
+
+  <section class="contact-section">
+  <div class="contact-content">
+    <div class="contact-info">
+      <h2>Tonin Kiekkokauppa</h2>
+      <p>📍 Jyväskylä, Suomi</p>
+      <p>📞 040 123 4567</p>
+      <p>✉️ info@toninkiekkokauppa.fi</p>
+      <p>🕒 Ma–Pe 10:00–18:00</p>
+    </div>
+
+    <div class="map-container">
+      <iframe
+        src="https://www.google.com/maps?q=Jyväskylä&output=embed"
+        width="100%"
+        height="300"
+        style="border:0;"
+        allowfullscreen=""
+        loading="lazy">
+      </iframe>
+    </div>
+  </div>
+</section>
+
+  <footer>
+    <p>© 2026 Tonin kiekkokauppa - Frisbeegolfkauppa</p>
+  </footer>
+
+<script>
+
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+const cartButton = document.getElementById("cart-button");
+const cartPanel = document.getElementById("cart-panel");
+const cartItems = document.getElementById("cart-items");
+const cartTotal = document.getElementById("cart-total");
+const cartCount = document.getElementById("cart-count");
+const buttons = document.querySelectorAll(".product-btn");
+
+buttons.forEach(button => {
+  button.addEventListener("click", () => {
+    let name;
+    let price;
+    const productCard = button.closest(".product-card");
+    if (productCard) {
+      name = productCard.querySelector("h3").innerText;
+      const priceText = productCard.querySelector(".price").innerText;
+      price =
+        parseFloat(
+          priceText
+            .replace("€", "")
+            .replace(",", ".")
+        );
+    }
+    cart.push({
+      name,
+      price
+    });
+    localStorage.setItem(
+      "cart",
+      JSON.stringify(cart)
+    )
+    updateCart();
+  });
+
+});
+
+cartButton.addEventListener("click", () => {
+  cartPanel.classList.toggle("active");
+});
+document.addEventListener("click", (event) => {
+  const clickedInsideCart = cartPanel.contains(event.target);
+  const clickedCartButton = cartButton.contains(event.target);
+  if (!clickedInsideCart && !clickedCartButton) {
+    cartPanel.classList.remove("active");
+  }
+});
+
+function updateCart() {
+  cartItems.innerHTML = "";
+  let total = 0;
+  cart.forEach((product, index) => {
+    const li = document.createElement("li");
+    li.innerHTML = `
+      ${product.name} - ${product.price.toFixed(2)} €
+      <button onclick="removeItem(${index}); event.stopPropagation();">
+        ❌
+      </button>
+    `;
+    cartItems.appendChild(li);
+    total += product.price;
+  });
+  cartTotal.innerText = total.toFixed(2);
+  cartCount.innerText = cart.length;
+}
+
+function removeItem(index) {
+  cart.splice(index, 1);
+  localStorage.setItem(
+    "cart",
+    JSON.stringify(cart)
+  );
+  updateCart();
+}
+updateCart();
+
+</script>
+</body>
+</html>
